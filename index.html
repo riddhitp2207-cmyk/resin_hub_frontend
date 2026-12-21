@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resin Hub | Turn Your Memories into Art</title>
+
+  <!-- Bootstrap 5.3 CSS (Matches PPT Tech Stack) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: Playfair Display + Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= 1. NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-resin sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-flower2 text-danger me-1"></i>RESIN <span>HUB</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#offers">Offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="orders.html">Track Order</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback">Reviews</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="cart.html" class="btn btn-outline-resin btn-sm position-relative">
+            <i class="bi bi-bag-heart me-1"></i>Cart
+            <span class="badge rounded-pill bg-danger ms-1 cart-count-badge">0</span>
+          </a>
+          <a href="login.html" class="btn btn-resin btn-sm">
+            <i class="bi bi-person-circle me-1"></i>Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <header class="hero-section">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="badge rounded-pill bg-light text-dark px-3 py-2 mb-3">
+            <i class="bi bi-stars text-warning me-1"></i>Handcrafted With Love &bull; Available 24/7
+          </span>
+          <h1 class="fw-bold mb-2">RESIN HUB</h1>
+          <p class="hero-tagline mb-3">Turn Your Memories into Art</p>
+          <p class="text-white-50 mb-4">
+            Explore our cute, custom-made collection of resin keychains, varmala preservation frames,
+            wall clocks, floral jewelry, and festive pooja platters.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#products" class="btn btn-resin btn-lg">Explore Collection</a>
+            <a href="#offers" class="btn btn-outline-light rounded-pill px-4 py-2">View Summer Offers</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-6">
+              <img src="images/frame-varmala.jpg" class="hero-collage-img" alt="Varmala Preservation Frame">
+            </div>
+            <div class="col-6 mt-4">
+              <img src="images/clock-pink-beach.jpg" class="hero-collage-img" alt="Pink Beach Wall Clock">
+            </div>
+            <div class="col-6">
+              <img src="images/keychain-ocean.jpg" class="hero-collage-img" alt="Ocean Resin Keychain">
+            </div>
+            <div class="col-6 mt-4">
+              <img src="images/jewelry-necklace.jpg" class="hero-collage-img" alt="Botanical Necklace">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 3. CATEGORIES SECTION ================= -->
+  <section id="categories" class="py-5 mt-3">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="text-uppercase small fw-semibold text-muted">Browse By Style</span>
+        <h2 class="fw-bold mt-1">Cute Resin Categories</h2>
+      </div>
+      <!-- Populated by renderCategories() in js/app.js -->
+      <div class="row g-3 justify-content-center" id="categoryList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. PRODUCTS & SEARCH SECTION ================= -->
+  <section id="products" class="py-5">
+    <div class="container">
+      <div class="row align-items-center mb-4 g-3">
+        <div class="col-md-6">
+          <h2 class="fw-bold mb-1">Handcrafted Products</h2>
+          <p class="text-muted mb-0">Pick a product or click Customize to add names, flowers &amp; sparkle!</p>
+        </div>
+        <div class="col-md-6">
+          <div class="input-group shadow-sm rounded-pill overflow-hidden bg-white p-1">
+            <span class="input-group-text bg-white border-0 ps-3">
+              <i class="bi bi-search text-muted"></i>
+            </span>
+            <input type="text" id="searchInput" class="form-control border-0 shadow-none"
+              placeholder="Search keychain, clock, varmala, thali..." oninput="renderProducts()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Populated by renderProducts() in js/app.js -->
+      <div class="row g-4" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. OFFERS & PROPOSED FEATURES ================= -->
+  <section id="offers" class="py-5">
+    <div class="container">
+      <div class="offer-card row align-items-center g-4">
+        <div class="col-md-8">
+          <span class="badge bg-danger rounded-pill px-3 py-2 mb-2">Active Offer &bull; 01-09-2026 to 30-09-2026</span>
+          <h3 class="fw-bold mb-2">Summer Sale &mdash; Flat 20% Off!</h3>
+          <p class="text-muted mb-0">
+            Use promo code <strong class="text-dark bg-white px-2 py-1 rounded border">RESIN20</strong> in your cart
+            to get 20% off on personalized resin keepsakes, keychains, and decor.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="cart.html" class="btn btn-resin btn-lg">Go to Cart &amp; Apply</a>
+        </div>
+      </div>
+
+      <!-- Proposed System Highlights from Slide 8 -->
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="stat-card h-100">
+            <i class="bi bi-clock-history fs-3 text-danger"></i>
+            <h5 class="mt-2">Available 24/7</h5>
+            <p class="text-muted small mb-0">Browse categories, customize items, and place orders anytime online.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card h-100">
+            <i class="bi bi-geo-alt fs-3 text-danger"></i>
+            <h5 class="mt-2">Real-Time Order Tracking</h5>
+            <p class="text-muted small mb-0">Track crafting, shipping, and delivery status with tracking numbers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card h-100">
+            <i class="bi bi-palette fs-3 text-danger"></i>
+            <h5 class="mt-2">Easy Customization</h5>
+            <p class="text-muted small mb-0">Choose engraving, dried flowers, or photo keepsakes without long chats.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. CUSTOMER FEEDBACK SECTION ================= -->
+  <section id="feedback" class="py-5 section-blush mx-2 mx-md-4">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold mb-1">Happy Customer Reviews</h2>
+          <p class="text-muted mb-0">Memories preserved by Resin Hub</p>
+        </div>
+        <a href="orders.html#giveFeedback" class="btn btn-outline-resin btn-sm">Write Feedback</a>
+      </div>
+      <div class="row g-4" id="feedbackList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 7. FOOTER ================= -->
+  <footer class="footer-resin py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h4 class="text-white mb-2">RESIN HUB</h4>
+          <p class="small opacity-75">
+            Turn Your Memories into Art. Handcrafted resin products made with passion and creativity.
+          </p>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white fw-semibold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="index.html">Customer Storefront</a></li>
+            <li><a href="cart.html">Shopping Cart &amp; Checkout</a></li>
+            <li><a href="orders.html">Track Orders &amp; Feedback</a></li>
+            <li><a href="login.html">Login / Register</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6 class="text-white fw-semibold mb-3">Role Demo Dashboards</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="delivery-dashboard.html">Delivery Person Panel</a></li>
+            <li class="opacity-75 mt-2">Umiya B.C.A. College &bull; Vnevika/Vneviks Project</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CUSTOMIZATION MODAL ================= -->
+  <div class="modal fade" id="customizeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">Customize Your Resin Piece</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">Product: <strong id="customProductName"></strong></p>
+          <p class="small text-muted mb-3">Base Price: Rs. <span id="customBasePrice"></span></p>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Customization Type</label>
+            <select id="customTypeSelect" class="form-select rounded-3" onchange="updateCustomTotal()">
+              <option value="100|Name Engraving">Name Engraving (+Rs. 100)</option>
+              <option value="150|Dried Flower Add-on">Dried Flower Preservation (+Rs. 150)</option>
+              <option value="200|Photo Inclusion">Mini Photo Inclusion (+Rs. 200)</option>
+              <option value="80|Gold Flakes">Gold / Rose-Gold Flakes (+Rs. 80)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Customization Details</label>
+            <input type="text" id="customDetailInput" class="form-control rounded-3"
+              placeholder="e.g., Add name 'Riddhi' in gold font">
+          </div>
+
+          <div class="p-3 rounded-3 bg-light d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Final Price:</span>
+            <span class="price-tag">Rs. <span id="customTotalPrice">0</span></span>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-resin" onclick="addCustomizedToCart()">Add Customized Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="toastBox" class="toast align-items-center text-bg-dark border-0 rounded-pill px-2" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText">Added to cart!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS + App JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
